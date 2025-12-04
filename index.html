@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sons d'animaux</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #222;
+      font-family: Arial, sans-serif;
+      flex-direction: column;
+    }
+    .button-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .sound-button {
+      width: 120px;
+      height: 120px;
+      background-color: red;
+      border: none;
+      border-radius: 20px;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .sound-button:active {
+      transform: scale(0.9);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <h1 style="color:white;">Sons d'animaux</h1>
+  <div class="button-container">
+    <button class="sound-button" data-sound="chevre.mp3">Chèvre</button>
+    <button class="sound-button" data-sound="cochon.mp3">Cochon</button>
+    <button class="sound-button" data-sound="mouton.mp3">Mouton</button>
+    <button class="sound-button" data-sound="chien.mp3">Chien</button>
+    <button class="sound-button" data-sound="chat.mp3">Chat</button>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.sound-button');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const soundFile = button.getAttribute('data-sound');
+        const audio = new Audio(soundFile);
+        audio.play();
+      });
+    });
+  </script>
+</body>
+</html>
+
+
